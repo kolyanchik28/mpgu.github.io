@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>МПГУшник</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Neucha&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#fbf7e9;--surf:#fffef7;--ink:#3b3322;--mut:#7a6e4d;--line:#b9ad84;--brand:#e8763a;--chip:#efe6c8;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif}
+h1,h2,h3,.logo,.btn,nav button{font-family:Neucha,Onest,sans-serif;font-weight:400}
+h1,h2,h3{margin:0;line-height:1.15;overflow-wrap:anywhere}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.6}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 170px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:4px 0 12px}
+.logo{font-size:30px;color:#b0562b;line-height:1}
+.btn{border:0;background:var(--brand);color:#fff;padding:9px 18px;border-radius:6px;font-size:19px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;padding:0;font-size:14px}
+.pass{background:var(--surf);border:1.5px dashed var(--line);border-radius:8px;padding:12px;transition:transform .22s ease,opacity .22s ease}
+.pass.out-l{transform:translateX(-120%) rotate(-8deg);opacity:0}
+.pass.out-r{transform:translateX(120%) rotate(8deg);opacity:0}
+.galw{position:relative;margin-bottom:10px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:4px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:min(62vh,420px);object-fit:cover;scroll-snap-align:center;background:var(--chip)}
+.dots{position:absolute;top:8px;left:0;right:0;display:flex;gap:4px;justify-content:center}
+.dots i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+.ava{height:200px;border-radius:4px;display:grid;place-items:center;font:400 80px Neucha,sans-serif;color:#6b5314;margin-bottom:10px}
+.pass h2{font-size:30px}
+.goal{margin:2px 0 8px;color:var(--mut);font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.fields div:first-child{grid-column:1/-1}
+.fields div{border-top:1px dashed var(--line);padding-top:4px}
+.fields b{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.fields span{font-weight:600;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{padding:3px 10px;border-radius:3px;font-size:13px}
+.chips span:nth-child(3n+1){background:#cfe8d5}
+.chips span:nth-child(3n+2){background:#f9cfd2}
+.chips span:nth-child(3n){background:#ffe27a}
+.sub{display:flex;gap:16px;margin-top:10px}
+.bar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:28px;pointer-events:none}
+.bar button{pointer-events:auto;width:68px;height:68px;border-radius:50%;border:2px solid var(--line);background:var(--surf);font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bar .yes{background:var(--brand);border-color:var(--brand);color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--surf);border-top:1.5px dashed var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;padding:6px;border-radius:6px;color:var(--mut);font-size:21px}
+nav button[aria-current="true"]{background:var(--brand);color:#fff}
+.empty{text-align:center;padding:48px 12px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:12px;background:var(--surf);border:1.5px dashed var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.th{width:56px;height:56px;border-radius:6px;object-fit:cover;display:grid;place-items:center;font:400 28px Neucha,sans-serif;color:#6b5314;flex:none;background:var(--chip)}
+.row .nm{flex:1;min-width:0;font:400 24px Neucha,sans-serif}
+.hint{color:var(--mut);font-size:14px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(40,30,10,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surf);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));border-top:1.5px dashed var(--line)}
+.sheet h3{font-size:24px;margin-bottom:8px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px}
+.rr{display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0}
+.rr input{width:auto}
+.acts{display:flex;gap:10px;margin-top:14px}
+.acts .btn{flex:1}
+.err{color:#b3401a;font-size:14px;min-height:20px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 18px;border-radius:6px;font-weight:600;max-width:90vw;text-align:center;z-index:30}
+.pop{text-align:center}
+.pop h3{font-size:30px;margin:6px 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="empty">Загрузка…</p></div>
+<script>
+const API="https://cfteaxyqykzjgflwtupe.supabase.co/functions/v1/app";
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#fbf7e9");tg.setBackgroundColor("#fbf7e9")}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return`hsl(${h} 75% 80%)`};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const hap=t=>{try{tg.HapticFeedback.impactOccurred(t||"light")}catch(e){}};
+const GEN={m:"Парень",f:"Девушка"};
+const ERR={auth:"Откройте приложение заново из Telegram.",noaccess:"Сначала примите правила в боте: отправьте ему /start.",noprofile:"Сначала создайте анкету в боте.",unavailable:"Эта анкета больше недоступна.",nomatch:"Чат доступен только при взаимной симпатии.",busy:"Сначала завершите текущее действие в боте (/cancel).",toomany:"Сегодня вы отправили слишком много жалоб.",details:"Опишите причину в паре слов.",server:"Ошибка сервера. Попробуйте позже."};
+let S={tab:"feed",cards:[],lists:null,me:null,filters:{},matches:[],busy:false,loading:true,fatal:""};
+
+async function api(action,data){
+ const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:(tg&&tg.initData)||"",action,...(data||{})})});
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok)throw new Error(j.error||"server");
+ return j;
+}
+const errText=e=>ERR[e.message]||"Не получилось. Проверьте интернет и попробуйте ещё раз.";
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
+
+function card(p,full){
+ const ph=p.photos||[];
+ const pic=ph.length?`<div class="galw"><div class="gal" id="gal">${ph.map((u,i)=>`<img src="${esc(u)}" alt="Фото ${i+1}: ${esc(p.name)}" loading="lazy">`).join("")}</div>${ph.length>1?`<div class="dots" id="dots">${ph.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>`:`<div class="ava" style="background:${col(p.name)}">${esc(p.name[0])}</div>`;
+ return`<article class="pass" id="card">${pic}<h2>${esc(p.name)}, ${p.age}</h2><p class="goal">${p.gender?GEN[p.gender]+" · ":""}${esc(p.goal)}</p>
+ <div class="fields"><div><b>Институт</b><span>${esc(p.faculty)}</span></div><div><b>Курс</b><span>${p.course}</span></div><div><b>Корпус</b><span>${esc(p.building)}</span></div></div>
+ ${p.subculture?`<p class="goal">🎭 ${esc(p.subculture)}</p>`:""}
+ <div class="chips">${(p.interests||[]).map(i=>`<span>${esc(i)}</span>`).join("")}</div>
+ ${p.about?`<p>${esc(p.about)}</p>`:""}
+ ${full?`<div class="sub"><button class="lnk" data-report="${p.id}">Пожаловаться</button><button class="lnk" data-block="${p.id}">Заблокировать</button></div>`:""}</article>`;
+}
+function view(){
+ const nf=Object.keys(S.filters||{}).length;
+ const nav=`<nav aria-label="Разделы">${[["feed","Лента"],["matches","Пары"],["me","Профиль"]].map(([k,l])=>`<button data-tab="${k}"${S.tab==k?' aria-current="true"':""}>${l}</button>`).join("")}</nav>`;
+ if(S.fatal)return`<p class="empty">${esc(S.fatal)}</p>`;
+ if(S.loading&&!S.me)return`<p class="empty">Загрузка…</p>`;
+ let h=`<div class="top"><div class="logo">МПГУшник</div>${S.tab=="feed"?`<button class="btn ghost" data-act="filters">Фильтры${nf?" · "+nf:""}</button>`:""}</div>`;
+ if(S.tab=="feed"){
+  if(S.cards.length){h+=card(S.cards[0],true)}
+  else h+=`<div class="empty">${S.loading?"Загрузка…":"Новых анкет по этим фильтрам пока нет. Загляните позже или измените фильтры."}<p><button class="btn ghost" data-act="reload">Обновить</button></p></div>`;
+  if(S.cards.length)h+=`<div class="bar"><button data-act="pass" aria-label="Пропустить">✖️</button><button class="yes" data-act="like" aria-label="Нравится">❤️</button></div>`;
+ }else if(S.tab=="matches"){
+  h+=S.loading?`<p class="empty">Загрузка…</p>`:S.matches.length?S.matches.map(m=>`<div class="row">${m.photo?`<img class="th" src="${esc(m.photo)}" alt="">`:`<div class="th" style="background:${col(m.name)}">${esc(m.name[0])}</div>`}<span class="nm">${esc(m.name)}${m.age?", "+m.age:""}</span><button class="btn" data-chat="${m.id}">Написать</button></div>`).join(""):`<div class="empty">Пока нет пар. Ставьте ❤️ в ленте: чат откроется при взаимной симпатии.</div>`;
+ }else{
+  h+=card(S.me,false)+`<p class="hint">Так вас видят другие. Чтобы изменить анкету или фото, откройте бота: «👤 Профиль» → «✏️ Изменить анкету» или «📷 Мои фото».</p><p><button class="btn ghost" data-act="close">Закрыть приложение</button></p>`;
+ }
+ return h+nav;
+}
+function render(){
+ $("#app").innerHTML=view();
+ const g=$("#gal"),d=$("#dots");
+ if(g&&d)g.addEventListener("scroll",()=>{const i=Math.round(g.scrollLeft/g.clientWidth);[...d.children].forEach((x,j)=>x.classList.toggle("on",j==i))});
+}
+
+async function loadFeed(bg){
+ const had=S.cards.length>0;
+ if(!bg||!had){S.loading=true;render()}
+ try{
+  const j=await api("feed"),seen=new Set(S.cards.map(c=>c.id));
+  S.cards.push(...j.cards.filter(c=>!seen.has(c.id)));
+ }catch(e){toast(errText(e))}
+ S.loading=false;
+ if(!bg||!had)render();
+}
+async function loadMatches(){
+ S.loading=true;render();
+ try{S.matches=(await api("matches")).matches}catch(e){toast(errText(e))}
+ S.loading=false;render();
+}
+async function act(kind){
+ const p=S.cards[0];if(!p||S.busy)return;
+ S.busy=true;hap("medium");
+ const el=$("#card");if(el)el.classList.add(kind=="like"?"out-r":"out-l");
+ try{
+  const [r]=await Promise.all([api(kind,{to:p.id}),sleep(230)]);
+  S.cards.shift();
+  if(kind=="like"&&r.mutual)popup(p);
+  if(S.cards.length<3)loadFeed(true);
+ }catch(e){toast(errText(e));if(el)el.className="pass"}
+ S.busy=false;render();
+}
+function sheet(html){
+ const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+ o.addEventListener("click",e=>{if(e.target===o)o.remove()});
+ document.body.appendChild(o);return o;
+}
+function popup(p){
+ const o=sheet(`<div class="pop"><div style="font-size:54px">🎉</div><h3>Взаимная симпатия с ${esc(p.name)}!</h3><div class="acts"><button class="btn ghost" id="pc">Продолжить</button><button class="btn" id="pw">Написать</button></div></div>`);
+ hap("heavy");
+ o.querySelector("#pc").onclick=()=>o.remove();
+ o.querySelector("#pw").onclick=()=>{o.remove();openChat(p.id)};
+}
+async function openChat(id){
+ try{await api("chat",{to:id});if(tg)tg.close();else toast("Чат открыт в боте.")}catch(e){toast(errText(e))}
+}
+function openFilters(){
+ const L=S.lists,f=S.filters||{};
+ const opt=(arr,sel,any)=>`<option value="">${any}</option>`+arr.map(x=>`<option${x==sel?" selected":""}>${esc(x)}</option>`).join("");
+ const o=sheet(`<h3>Фильтры ленты</h3>
+ <label for="fg">Кого показывать</label><select id="fg"><option value="">Всех</option><option value="m"${f.gender=="m"?" selected":""}>Парней</option><option value="f"${f.gender=="f"?" selected":""}>Девушек</option></select>
+ <label for="fs">Субкультура</label><select id="fs">${opt(L.SUB,f.sub,"Любая")}</select>
+ <label for="ff">Институт</label><select id="ff">${opt(L.FAC,f.fac,"Любой")}</select>
+ <label for="fc">Курс</label><select id="fc"><option value="">Любой</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}"${f.course==n?" selected":""}>${n}</option>`).join("")}</select>
+ <label for="fb">Корпус</label><select id="fb">${opt(L.BLD,f.bld,"Любой")}</select>
+ <div class="acts"><button class="btn ghost" id="fr">Сбросить</button><button class="btn" id="fa">Применить</button></div>`);
+ const save=async(x)=>{
+  try{S.filters=(await api("set_filters",{filters:x})).filters;S.cards=[];o.remove();loadFeed()}catch(e){toast(errText(e))}
+ };
+ o.querySelector("#fr").onclick=()=>save({});
+ o.querySelector("#fa").onclick=()=>save({gender:$("#fg").value,sub:$("#fs").value,fac:$("#ff").value,course:$("#fc").value,bld:$("#fb").value});
+}
+function openReport(p){
+ const o=sheet(`<h3>Пожаловаться: ${esc(p.name)}</h3>
+ ${S.lists.REASONS.map(([v,l],i)=>`<label class="rr"><input type="radio" name="rs" value="${v}"${i?"":" checked"}>${esc(l)}</label>`).join("")}
+ <textarea id="rd" rows="3" maxlength="500" placeholder="Опишите причину" hidden></textarea>
+ <label class="rr"><input type="checkbox" id="rb" checked>Также заблокировать этого человека</label>
+ <div class="err" id="re" role="alert"></div>
+ <div class="acts"><button class="btn ghost" id="rc">Отмена</button><button class="btn" id="rs">Отправить</button></div>`);
+ const radios=o.querySelectorAll('input[name="rs"]'),ta=o.querySelector("#rd");
+ radios.forEach(r=>r.onchange=()=>{ta.hidden=!(o.querySelector('input[name="rs"]:checked').value=="other")});
+ o.querySelector("#rc").onclick=()=>o.remove();
+ o.querySelector("#rs").onclick=async()=>{
+  const reason=o.querySelector('input[name="rs"]:checked').value,details=ta.value.trim(),block=o.querySelector("#rb").checked;
+  if(reason=="other"&&details.length<3)return o.querySelector("#re").textContent=ERR.details;
+  try{
+   await api("report",{to:p.id,reason,details,block});
+   o.remove();toast(block?"Жалоба отправлена, человек заблокирован":"Жалоба отправлена");
+   if(block){S.cards=S.cards.filter(c=>c.id!=p.id);render();if(S.cards.length<3)loadFeed()}
+  }catch(e){o.querySelector("#re").textContent=errText(e)}
+ };
+}
+async function doBlock(p){
+ const ok=tg&&tg.showConfirm?await new Promise(r=>tg.showConfirm("Заблокировать: "+p.name+"? Вы больше не увидите друг друга.",r)):confirm("Заблокировать: "+p.name+"?");
+ if(!ok)return;
+ try{await api("block",{to:p.id});S.cards=S.cards.filter(c=>c.id!=p.id);toast("Человек заблокирован");render();if(S.cards.length<3)loadFeed()}catch(e){toast(errText(e))}
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.tab){S.tab=t.dataset.tab;render();window.scrollTo(0,0);hap();if(S.tab=="feed"&&!S.cards.length)loadFeed();if(S.tab=="matches")loadMatches()}
+ else if(t.dataset.act=="like"||t.dataset.act=="pass")act(t.dataset.act);
+ else if(t.dataset.act=="reload")loadFeed();
+ else if(t.dataset.act=="filters")openFilters();
+ else if(t.dataset.act=="close"){if(tg)tg.close()}
+ else if(t.dataset.chat)openChat(Number(t.dataset.chat));
+ else if(t.dataset.report)openReport(S.cards.find(c=>c.id==t.dataset.report));
+ else if(t.dataset.block)doBlock(S.cards.find(c=>c.id==t.dataset.block));
+});
+
+(async()=>{
+ if(!tg||!tg.initData){S.fatal="Откройте приложение из Telegram: в чате с ботом нажмите кнопку меню.";S.loading=false;return render()}
+ try{
+  const j=await api("me");
+  S.lists=j.lists;S.me=j.profile;S.filters=j.filters||{};
+  if(!S.me)S.fatal="Сначала создайте анкету в боте: отправьте ему /start.";
+ }catch(e){S.fatal=errText(e)}
+ S.loading=false;render();
+ if(S.me)loadFeed();
+})();
+</script>
+</body>
+</html>
